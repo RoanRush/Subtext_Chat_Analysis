@@ -1,4 +1,5 @@
 import uuid
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
@@ -7,7 +8,9 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 from sessions import session_manager
+from dotenv import load_dotenv
 
+load_dotenv()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
